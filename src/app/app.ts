@@ -1,12 +1,18 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { HealthService } from './core/services/health.service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
 export class App {
-  protected readonly title = signal('fleettrack-web');
+  result = signal('');
+
+  constructor(private healthService: HealthService) {}
+
+  probar() {
+    this.healthService.check().subscribe(res => this.result.set(res));
+  }
 }
