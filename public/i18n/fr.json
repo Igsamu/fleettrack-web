@@ -1,0 +1,11 @@
+{
+  "login": {
+    "title": "FleetTrack",
+    "subtitle": "Accédez à votre compte",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "submit": "Se connecter",
+    "submitting": "Connexion en cours...",
+    "error": "E-mail ou mot de passe incorrect"
+  }
+}

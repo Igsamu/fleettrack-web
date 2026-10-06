@@ -1,1 +1,13 @@
-<p>language-switcher works!</p>
+<div class="language-switcher">
+  @for (option of options; track option.code) {
+    <button
+      type="button"
+      class="language-switcher__flag"
+      [class.language-switcher__flag--active]="option.code === activeLang"
+      [attr.aria-label]="option.code"
+      (click)="select(option.code)"
+    >
+      <span class="fi fis fi-{{ option.flag }}"></span>
+    </button>
+  }
+</div>

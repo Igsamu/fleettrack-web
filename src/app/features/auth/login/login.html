@@ -1,24 +1,25 @@
+<app-language-switcher></app-language-switcher>
 <div class="login-page">
   <form class="login-card" [formGroup]="form" (ngSubmit)="onSubmit()">
-    <h1 class="login-card__title">FleetTrack</h1>
-    <p class="login-card__subtitle">Accede a tu cuenta</p>
+    <h1 class="login-card__title">{{ 'login.title' | transloco }}</h1>
+    <p class="login-card__subtitle">{{ 'login.subtitle' | transloco }}</p>
 
     <div class="login-card__field">
-      <label for="email">Email</label>
-      <input id="email" type="email" formControlName="email" placeholder="tu@empresa.com" />
+      <label for="email">{{ 'login.email' | transloco }}</label>
+      <input id="email" type="email" formControlName="email" />
     </div>
 
     <div class="login-card__field">
-      <label for="password">Contraseña</label>
-      <input id="password" type="password" formControlName="password" placeholder="••••••••" />
+      <label for="password">{{ 'login.password' | transloco }}</label>
+      <input id="password" type="password" formControlName="password" />
     </div>
 
-    @if (errorMessage()) {
-      <p class="login-card__error">{{ errorMessage() }}</p>
+    @if (hasError()) {
+      <p class="login-card__error">{{ 'login.error' | transloco }}</p>
     }
 
     <button type="submit" class="login-card__submit" [disabled]="isLoading()">
-      {{ isLoading() ? 'Entrando...' : 'Entrar' }}
+      {{ (isLoading() ? 'login.submitting' : 'login.submit') | transloco }}
     </button>
   </form>
 </div>
