@@ -6,6 +6,28 @@
     "password": "Senha",
     "submit": "Entrar",
     "submitting": "Entrando...",
-    "error": "E-mail ou senha incorretos"
+    "error": "E-mail ou senha incorretos",
+    "registerLink": "Não tem conta? Registre sua organização"
+  },
+  "register": {
+    "title": "FleetTrack",
+    "subtitle": "Registre sua organização",
+    "organizationName": "Nome da organização",
+    "taxId": "CNPJ / CPF",
+    "organizationType": "Tipo de organização",
+    "organizationTypeFleetManager": "Gestor de frota (para clientes)",
+    "organizationTypeOwnFleet": "Frota própria",
+    "contactEmail": "E-mail da organização (será seu e-mail de login)",
+    "password": "Senha",
+    "phone": "Telefone (opcional)",
+    "termsAccepted": "Aceito os termos de uso e a política de privacidade",
+    "errorTaxIdConflict": "Já existe uma organização com esse NIF",
+    "errorInvalid": "Verifique os campos marcados em vermelho e aceite os termos",
+    "submit": "Criar organização",
+    "submitting": "Criando conta...",
+    "errorConflict": "Já existe uma conta com esse e-mail",
+    "errorDisabled": "Sua conta está desativada. Entre em contato com o administrador",
+    "errorGeneric": "Não foi possível entrar. Tente novamente",
+    "loginLink": "Já tem uma conta? Entrar"
   }
 }

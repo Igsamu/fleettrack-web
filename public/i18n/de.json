@@ -6,6 +6,28 @@
     "password": "Passwort",
     "submit": "Anmelden",
     "submitting": "Anmeldung läuft...",
-    "error": "E-Mail oder Passwort falsch"
+    "error": "E-Mail oder Passwort falsch",
+    "registerLink": "Noch kein Konto? Registrieren Sie Ihr Unternehmen"
+  },
+  "register": {
+    "title": "FleetTrack",
+    "subtitle": "Registrieren Sie Ihr Unternehmen",
+    "organizationName": "Name des Unternehmens",
+    "taxId": "Steuernummer",
+    "organizationType": "Unternehmenstyp",
+    "organizationTypeFleetManager": "Flottenmanager (für Kunden)",
+    "organizationTypeOwnFleet": "Eigene Flotte",
+    "contactEmail": "E-Mail des Unternehmens (wird Ihre Anmelde-E-Mail)",
+    "password": "Passwort",
+    "phone": "Telefon (optional)",
+    "termsAccepted": "Ich akzeptiere die Nutzungsbedingungen und die Datenschutzerklärung",
+    "errorTaxIdConflict": "Ein Unternehmen mit dieser Steuernummer existiert bereits",
+    "errorInvalid": "Überprüfen Sie die rot markierten Felder und akzeptieren Sie die Bedingungen",
+    "submit": "Unternehmen erstellen",
+    "submitting": "Konto wird erstellt...",
+    "errorConflict": "Es existiert bereits ein Konto mit dieser E-Mail",
+    "errorDisabled": "Ihr Konto ist deaktiviert. Wenden Sie sich an Ihren Administrator",
+    "errorGeneric": "Anmeldung nicht möglich. Bitte versuchen Sie es erneut",
+    "loginLink": "Sie haben bereits ein Konto? Anmelden"
   }
 }

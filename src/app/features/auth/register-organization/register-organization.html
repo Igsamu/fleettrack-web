@@ -1,1 +1,56 @@
-<p>register-organization works!</p>
+<div class="login-page">
+  <form class="login-card" [formGroup]="form" (ngSubmit)="onSubmit()">
+    <h1 class="login-card__title">{{ 'register.title' | transloco }}</h1>
+    <p class="login-card__subtitle">{{ 'register.subtitle' | transloco }}</p>
+
+    <div class="login-card__field">
+      <label for="organizationName">{{ 'register.organizationName' | transloco }}</label>
+      <input id="organizationName" type="text" formControlName="organizationName" />
+    </div>
+
+    <div class="login-card__field">
+      <label for="taxId">{{ 'register.taxId' | transloco }}</label>
+      <input id="taxId" type="text" formControlName="taxId" />
+    </div>
+
+    <div class="login-card__field">
+      <label for="organizationType">{{ 'register.organizationType' | transloco }}</label>
+      <select id="organizationType" formControlName="organizationType">
+        <option value="FLEET_MANAGER">{{ 'register.organizationTypeFleetManager' | transloco }}</option>
+        <option value="OWN_FLEET">{{ 'register.organizationTypeOwnFleet' | transloco }}</option>
+      </select>
+    </div>
+
+    <div class="login-card__field">
+      <label for="contactEmail">{{ 'register.contactEmail' | transloco }}</label>
+      <input id="contactEmail" type="email" formControlName="contactEmail" />
+    </div>
+
+    <div class="login-card__field">
+      <label for="phone">{{ 'register.phone' | transloco }}</label>
+      <input id="phone" type="tel" formControlName="phone" />
+    </div>
+
+    <div class="login-card__field">
+      <label for="password">{{ 'register.password' | transloco }}</label>
+      <input id="password" type="password" formControlName="password" />
+    </div>
+
+    <div class="login-card__terms">
+      <input id="termsAccepted" type="checkbox" formControlName="termsAccepted" />
+      <label for="termsAccepted">{{ 'register.termsAccepted' | transloco }}</label>
+    </div>
+
+    @if (errorKey()) {
+      <p class="login-card__error">{{ errorKey() | transloco }}</p>
+    }
+
+    <button type="submit" class="login-card__submit" [disabled]="isLoading()">
+      {{ (isLoading() ? 'register.submitting' : 'register.submit') | transloco }}
+    </button>
+
+    <p class="login-card__footer">
+      <a routerLink="/auth/login">{{ 'register.loginLink' | transloco }}</a>
+    </p>
+  </form>
+</div>

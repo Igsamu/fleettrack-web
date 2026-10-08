@@ -6,6 +6,28 @@
     "password": "Password",
     "submit": "Log in",
     "submitting": "Logging in...",
-    "error": "Incorrect email or password"
+    "error": "Incorrect email or password",
+    "registerLink": "Don't have an account? Register your organization"
+  },
+  "register": {
+    "title": "FleetTrack",
+    "subtitle": "Register your organization",
+    "organizationName": "Organization name",
+    "taxId": "Tax ID",
+    "organizationType": "Organization type",
+    "organizationTypeFleetManager": "Fleet manager (for clients)",
+    "organizationTypeOwnFleet": "Own fleet",
+    "contactEmail": "Organization email (this will be your login email)",
+    "password": "Password",
+    "phone": "Phone (optional)",
+    "termsAccepted": "I accept the terms of use and the privacy policy",
+    "errorTaxIdConflict": "An organization with that Tax ID already exists",
+    "errorInvalid": "Check the fields marked in red and accept the terms",
+    "submit": "Create organization",
+    "submitting": "Creating account...",
+    "errorConflict": "An account with that email already exists",
+    "errorDisabled": "Your account is disabled. Contact your administrator",
+    "errorGeneric": "Could not log in. Please try again",
+    "loginLink": "Already have an account? Log in"
   }
 }

@@ -6,6 +6,30 @@
     "password": "Mot de passe",
     "submit": "Se connecter",
     "submitting": "Connexion en cours...",
-    "error": "E-mail ou mot de passe incorrect"
+    "error": "E-mail ou mot de passe incorrect",
+    "registerLink": "Pas encore de compte ? Enregistrez votre organisation"
+  },
+  "register": {
+    "title": "FleetTrack",
+    "subtitle": "Enregistrez votre organisation",
+    "organizationName": "Nom de l'organisation",
+    "taxId": "Numéro fiscal",
+    "organizationType": "Type d'organisation",
+    "organizationTypeFleetManager": "Gestionnaire de flotte (pour clients)",
+    "organizationTypeOwnFleet": "Flotte propre",
+    "contactEmail": "E-mail de contact de l'organisation",
+    "adminName": "Votre nom",
+    "adminEmail": "Votre e-mail",
+    "adminPassword": "Mot de passe",
+    "phone": "Téléphone (facultatif)",
+    "termsAccepted": "J'accepte les conditions d'utilisation et la politique de confidentialité",
+    "errorTaxIdConflict": "Une organisation avec ce numéro fiscal existe déjà",
+    "errorInvalid": "Vérifiez les champs marqués en rouge et acceptez les conditions",
+    "submit": "Créer l'organisation",
+    "submitting": "Création du compte...",
+    "errorConflict": "Un compte avec cet e-mail existe déjà",
+    "errorDisabled": "Votre compte est désactivé. Contactez votre administrateur",
+    "errorGeneric": "Connexion impossible. Veuillez réessayer",
+    "loginLink": "Vous avez déjà un compte ? Connectez-vous"
   }
 }

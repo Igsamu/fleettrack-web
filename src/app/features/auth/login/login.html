@@ -1,6 +1,7 @@
-<app-language-switcher></app-language-switcher>
 <div class="login-page">
   <form class="login-card" [formGroup]="form" (ngSubmit)="onSubmit()">
+    <app-language-switcher></app-language-switcher>
+
     <h1 class="login-card__title">{{ 'login.title' | transloco }}</h1>
     <p class="login-card__subtitle">{{ 'login.subtitle' | transloco }}</p>
 
@@ -14,12 +15,16 @@
       <input id="password" type="password" formControlName="password" />
     </div>
 
-    @if (hasError()) {
-      <p class="login-card__error">{{ 'login.error' | transloco }}</p>
+    @if (errorKey()) {
+      <p class="login-card__error">{{ errorKey() | transloco }}</p>
     }
 
     <button type="submit" class="login-card__submit" [disabled]="isLoading()">
       {{ (isLoading() ? 'login.submitting' : 'login.submit') | transloco }}
     </button>
+
+    <p class="login-card__footer">
+      <a routerLink="/auth/register-organization">{{ 'login.registerLink' | transloco }}</a>
+    </p>
   </form>
 </div>

@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { AuthService } from '../../../core/services/auth.service';
 import { LanguageSwitcher } from '../../../shared/components/language-switcher/language-switcher';
@@ -8,7 +8,7 @@ import { LanguageSwitcher } from '../../../shared/components/language-switcher/l
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [ReactiveFormsModule, TranslocoPipe, LanguageSwitcher],
+  imports: [ReactiveFormsModule, TranslocoPipe, LanguageSwitcher, RouterLink],
   templateUrl: './login.html',
   styleUrl: './login.scss',
 })
@@ -17,7 +17,7 @@ export class Login {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
 
-  readonly hasError = signal(false);
+  readonly errorKey = signal<string | null>(null);
   readonly isLoading = signal(false);
 
   readonly form = this.fb.group({
@@ -32,14 +32,21 @@ export class Login {
     }
 
     this.isLoading.set(true);
-    this.hasError.set(false);
+    this.errorKey.set(null);
 
     const { email, password } = this.form.getRawValue();
 
     this.authService.login({ email: email!, password: password! }).subscribe({
       next: () => this.router.navigate(['/admin/dashboard']),
-      error: () => {
-        this.hasError.set(true);
+      error: (err) => {
+        const code = err.error?.code;
+        this.errorKey.set(
+          code === 'INVALID_CREDENTIALS'
+            ? 'login.error'
+            : code === 'ACCOUNT_DISABLED'
+              ? 'login.errorDisabled'
+              : 'login.errorGeneric'
+        );
         this.isLoading.set(false);
       },
     });
