@@ -54,7 +54,7 @@ export class RegisterOrganization {
         termsAccepted: true,
       })
       .subscribe({
-        next: () => this.router.navigate(['/admin/dashboard']),
+        next: () => this.router.navigate(['/owner-portal/dashboard']),
         error: (err) => {
           const code = err.error?.code;
           this.errorKey.set(

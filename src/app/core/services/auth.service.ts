@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable, computed, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import { Observable, tap } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { User } from '../models/user.model';
@@ -30,15 +30,13 @@ interface AuthResponse {
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  private readonly currentUserSignal = signal<User | null>(null);
+  private readonly http = inject(HttpClient);
+  private readonly tokenStorage = inject(TokenStorageService);
+
+  private readonly currentUserSignal = signal<User | null>(this.tokenStorage.getUser());
 
   readonly currentUser = this.currentUserSignal.asReadonly();
   readonly isAuthenticated = computed(() => this.currentUserSignal() !== null);
-
-  constructor(
-    private http: HttpClient,
-    private tokenStorage: TokenStorageService
-  ) {}
 
   login(credentials: LoginRequest): Observable<AuthResponse> {
     return this.http
@@ -53,12 +51,12 @@ export class AuthService {
   }
 
   logout(): void {
-    this.tokenStorage.clearToken();
+    this.tokenStorage.clear();
     this.currentUserSignal.set(null);
   }
 
   private setSession(response: AuthResponse): void {
-    this.tokenStorage.saveToken(response.token);
+    this.tokenStorage.saveSession(response.token, response.user);
     this.currentUserSignal.set(response.user);
   }
 }

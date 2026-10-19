@@ -37,7 +37,7 @@ export class Login {
     const { email, password } = this.form.getRawValue();
 
     this.authService.login({ email: email!, password: password! }).subscribe({
-      next: () => this.router.navigate(['/admin/dashboard']),
+      next: () => this.router.navigate(['/owner-portal/dashboard']),
       error: (err) => {
         const code = err.error?.code;
         this.errorKey.set(

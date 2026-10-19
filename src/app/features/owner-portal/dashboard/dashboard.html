@@ -1,0 +1,134 @@
+<div class="owner-dashboard">
+  <aside class="owner-dashboard__sidebar">
+    <div class="owner-dashboard__brand">FleetTrack</div>
+
+    <nav class="owner-dashboard__nav">
+      @for (item of sections; track item.id) {
+        <button
+          type="button"
+          class="owner-dashboard__nav-item"
+          [class.owner-dashboard__nav-item--active]="section() === item.id"
+          (click)="section.set(item.id)"
+        >
+          {{ item.labelKey | transloco }}
+        </button>
+      }
+    </nav>
+
+    <div class="owner-dashboard__user">
+      <p class="owner-dashboard__user-email">
+        {{ 'ownerDashboard.signedInAs' | transloco: { email: user()?.email } }}
+      </p>
+      <button type="button" class="owner-dashboard__logout" (click)="logout()">
+        {{ 'ownerDashboard.logout' | transloco }}
+      </button>
+    </div>
+  </aside>
+
+  <main class="owner-dashboard__main">
+    @if (section() !== 'vehicles') {
+      @if (isLoading()) {
+        <p class="owner-dashboard__status">{{ 'ownerDashboard.loading' | transloco }}</p>
+      }
+      @if (loadFailed()) {
+        <p class="owner-dashboard__error">{{ 'ownerDashboard.loadError' | transloco }}</p>
+      }
+    }
+
+    @switch (section()) {
+      @case ('overview') {
+        <div class="owner-dashboard__section-header">
+          <h2 class="owner-dashboard__section-title">{{ 'ownerDashboard.overview.title' | transloco }}</h2>
+        </div>
+
+        @if (organization(); as org) {
+          <div class="owner-dashboard__cards">
+            <section class="owner-dashboard__card">
+              <h3 class="owner-dashboard__card-title">{{ 'ownerDashboard.overview.company' | transloco }}</h3>
+              <p class="owner-dashboard__card-value">{{ org.name }}</p>
+              <p class="owner-dashboard__card-detail">{{ org.taxId }}</p>
+            </section>
+
+            <section class="owner-dashboard__card">
+              <h3 class="owner-dashboard__card-title">{{ 'ownerDashboard.overview.plan' | transloco }}</h3>
+              <p class="owner-dashboard__card-value">{{ ('ownerDashboard.plans.' + org.plan) | transloco }}</p>
+              @if (trialDaysLeft() !== null) {
+                <p class="owner-dashboard__card-detail">
+                  {{ 'ownerDashboard.overview.trialDaysLeft' | transloco: { days: trialDaysLeft() } }}
+                </p>
+              }
+            </section>
+
+            <section class="owner-dashboard__card">
+              <h3 class="owner-dashboard__card-title">{{ 'ownerDashboard.overview.vehicleLimit' | transloco }}</h3>
+              <p class="owner-dashboard__card-value">{{ org.maxVehicles ?? '—' }}</p>
+            </section>
+          </div>
+        }
+      }
+
+      @case ('vehicles') {
+        <div class="owner-dashboard__section-header">
+          <h2 class="owner-dashboard__section-title">{{ 'ownerDashboard.vehicles.title' | transloco }}</h2>
+          <button
+            type="button"
+            class="owner-dashboard__primary"
+            disabled
+            [attr.title]="'ownerDashboard.vehicles.addSoon' | transloco"
+          >
+            {{ 'ownerDashboard.vehicles.add' | transloco }}
+          </button>
+        </div>
+
+        <div class="owner-dashboard__empty">
+          <p>{{ 'ownerDashboard.vehicles.empty' | transloco }}</p>
+        </div>
+      }
+
+      @case ('company') {
+        <div class="owner-dashboard__section-header">
+          <h2 class="owner-dashboard__section-title">{{ 'ownerDashboard.company.title' | transloco }}</h2>
+        </div>
+
+        @if (organization(); as org) {
+          <dl class="owner-dashboard__details">
+            <div class="owner-dashboard__detail">
+              <dt>{{ 'ownerDashboard.company.name' | transloco }}</dt>
+              <dd>{{ org.name }}</dd>
+            </div>
+            <div class="owner-dashboard__detail">
+              <dt>{{ 'ownerDashboard.company.taxId' | transloco }}</dt>
+              <dd>{{ org.taxId }}</dd>
+            </div>
+            <div class="owner-dashboard__detail">
+              <dt>{{ 'ownerDashboard.company.type' | transloco }}</dt>
+              <dd>{{ ('ownerDashboard.types.' + org.organizationType) | transloco }}</dd>
+            </div>
+            <div class="owner-dashboard__detail">
+              <dt>{{ 'ownerDashboard.company.email' | transloco }}</dt>
+              <dd>{{ org.contactEmail }}</dd>
+            </div>
+            <div class="owner-dashboard__detail">
+              <dt>{{ 'ownerDashboard.company.phone' | transloco }}</dt>
+              <dd>{{ org.phone || '—' }}</dd>
+            </div>
+            <div class="owner-dashboard__detail">
+              <dt>{{ 'ownerDashboard.company.plan' | transloco }}</dt>
+              <dd>{{ ('ownerDashboard.plans.' + org.plan) | transloco }}</dd>
+            </div>
+            @if (org.trialExpiresAt) {
+              <div class="owner-dashboard__detail">
+                <dt>{{ 'ownerDashboard.company.trialExpiresAt' | transloco }}</dt>
+                <dd>{{ org.trialExpiresAt | date: 'dd/MM/yyyy' }}</dd>
+              </div>
+            }
+            <div class="owner-dashboard__detail">
+              <dt>{{ 'ownerDashboard.company.createdAt' | transloco }}</dt>
+              <dd>{{ org.createdAt | date: 'dd/MM/yyyy' }}</dd>
+            </div>
+          </dl>
+        }
+      }
+    }
+  </main>
+</div>

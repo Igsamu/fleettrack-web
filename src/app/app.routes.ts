@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
   {
@@ -16,5 +17,11 @@ export const routes: Routes = [
       import('./features/auth/register-organization/register-organization').then(
         (m) => m.RegisterOrganization
       ),
+  },
+  {
+    path: 'owner-portal/dashboard',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/owner-portal/dashboard/dashboard').then((m) => m.Dashboard),
   },
 ];

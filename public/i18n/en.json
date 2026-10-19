@@ -29,5 +29,49 @@
     "errorDisabled": "Your account is disabled. Contact your administrator",
     "errorGeneric": "Could not log in. Please try again",
     "loginLink": "Already have an account? Log in"
+  },
+  "ownerDashboard": {
+    "signedInAs": "Signed in as {{email}}",
+    "logout": "Log out",
+    "loading": "Loading...",
+    "loadError": "Could not load the organization data",
+    "nav": {
+      "overview": "Overview",
+      "vehicles": "Vehicles",
+      "company": "Company details"
+    },
+    "overview": {
+      "title": "Overview",
+      "company": "Company",
+      "plan": "Plan",
+      "trialDaysLeft": "{{days}} trial days left",
+      "vehicleLimit": "Vehicle limit"
+    },
+    "company": {
+      "title": "Company details",
+      "name": "Name",
+      "taxId": "Tax ID",
+      "type": "Organization type",
+      "email": "Contact email",
+      "phone": "Phone",
+      "plan": "Plan",
+      "trialExpiresAt": "Trial ends on",
+      "createdAt": "Joined on"
+    },
+    "vehicles": {
+      "title": "Vehicles",
+      "add": "Add vehicle",
+      "addSoon": "Coming soon",
+      "empty": "There are no vehicles yet. Once you add the first one it will appear here."
+    },
+    "types": {
+      "FLEET_MANAGER": "Fleet manager",
+      "OWN_FLEET": "Own fleet"
+    },
+    "plans": {
+      "TRIAL": "Trial",
+      "FREE": "Free",
+      "PRO": "Pro"
+    }
   }
 }

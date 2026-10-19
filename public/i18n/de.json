@@ -29,5 +29,49 @@
     "errorDisabled": "Ihr Konto ist deaktiviert. Wenden Sie sich an Ihren Administrator",
     "errorGeneric": "Anmeldung nicht möglich. Bitte versuchen Sie es erneut",
     "loginLink": "Sie haben bereits ein Konto? Anmelden"
+  },
+  "ownerDashboard": {
+    "signedInAs": "Angemeldet als {{email}}",
+    "logout": "Abmelden",
+    "loading": "Wird geladen...",
+    "loadError": "Die Unternehmensdaten konnten nicht geladen werden",
+    "nav": {
+      "overview": "Übersicht",
+      "vehicles": "Fahrzeuge",
+      "company": "Unternehmensdaten"
+    },
+    "overview": {
+      "title": "Übersicht",
+      "company": "Unternehmen",
+      "plan": "Tarif",
+      "trialDaysLeft": "Noch {{days}} Tage Testzeit",
+      "vehicleLimit": "Fahrzeuglimit"
+    },
+    "company": {
+      "title": "Unternehmensdaten",
+      "name": "Name",
+      "taxId": "Steuernummer",
+      "type": "Unternehmenstyp",
+      "email": "Kontakt-E-Mail",
+      "phone": "Telefon",
+      "plan": "Tarif",
+      "trialExpiresAt": "Testzeit endet am",
+      "createdAt": "Registriert am"
+    },
+    "vehicles": {
+      "title": "Fahrzeuge",
+      "add": "Fahrzeug hinzufügen",
+      "addSoon": "Demnächst verfügbar",
+      "empty": "Noch keine Fahrzeuge vorhanden. Sobald Sie das erste hinzufügen, erscheint es hier."
+    },
+    "types": {
+      "FLEET_MANAGER": "Flottenmanager",
+      "OWN_FLEET": "Eigene Flotte"
+    },
+    "plans": {
+      "TRIAL": "Test",
+      "FREE": "Kostenlos",
+      "PRO": "Pro"
+    }
   }
 }

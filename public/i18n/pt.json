@@ -29,5 +29,49 @@
     "errorDisabled": "Sua conta está desativada. Entre em contato com o administrador",
     "errorGeneric": "Não foi possível entrar. Tente novamente",
     "loginLink": "Já tem uma conta? Entrar"
+  },
+  "ownerDashboard": {
+    "signedInAs": "Sessão iniciada como {{email}}",
+    "logout": "Sair",
+    "loading": "Carregando...",
+    "loadError": "Não foi possível carregar os dados da organização",
+    "nav": {
+      "overview": "Resumo",
+      "vehicles": "Veículos",
+      "company": "Dados da empresa"
+    },
+    "overview": {
+      "title": "Resumo",
+      "company": "Empresa",
+      "plan": "Plano",
+      "trialDaysLeft": "Restam {{days}} dias de teste",
+      "vehicleLimit": "Limite de veículos"
+    },
+    "company": {
+      "title": "Dados da empresa",
+      "name": "Nome",
+      "taxId": "NIF",
+      "type": "Tipo de organização",
+      "email": "E-mail de contato",
+      "phone": "Telefone",
+      "plan": "Plano",
+      "trialExpiresAt": "O teste termina em",
+      "createdAt": "Registro em"
+    },
+    "vehicles": {
+      "title": "Veículos",
+      "add": "Adicionar veículo",
+      "addSoon": "Disponível em breve",
+      "empty": "Ainda não há veículos. Quando você adicionar o primeiro, ele aparecerá aqui."
+    },
+    "types": {
+      "FLEET_MANAGER": "Gestor de frotas",
+      "OWN_FLEET": "Frota própria"
+    },
+    "plans": {
+      "TRIAL": "Teste",
+      "FREE": "Gratuito",
+      "PRO": "Pro"
+    }
   }
 }

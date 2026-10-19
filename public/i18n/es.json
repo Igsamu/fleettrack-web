@@ -29,5 +29,49 @@
     "errorDisabled": "Tu cuenta está desactivada. Contacta con tu administrador",
     "errorGeneric": "No se ha podido iniciar sesión. Inténtalo de nuevo",
     "loginLink": "¿Ya tienes cuenta? Inicia sesión"
+  },
+  "ownerDashboard": {
+    "signedInAs": "Sesión iniciada como {{email}}",
+    "logout": "Cerrar sesión",
+    "loading": "Cargando...",
+    "loadError": "No se han podido cargar los datos de la organización",
+    "nav": {
+      "overview": "Resumen",
+      "vehicles": "Vehículos",
+      "company": "Datos de la empresa"
+    },
+    "overview": {
+      "title": "Resumen",
+      "company": "Empresa",
+      "plan": "Plan",
+      "trialDaysLeft": "Quedan {{days}} días de prueba",
+      "vehicleLimit": "Límite de vehículos"
+    },
+    "company": {
+      "title": "Datos de la empresa",
+      "name": "Nombre",
+      "taxId": "CIF / NIF",
+      "type": "Tipo de organización",
+      "email": "Email de contacto",
+      "phone": "Teléfono",
+      "plan": "Plan",
+      "trialExpiresAt": "La prueba termina el",
+      "createdAt": "Alta en la plataforma"
+    },
+    "vehicles": {
+      "title": "Vehículos",
+      "add": "Añadir vehículo",
+      "addSoon": "Disponible próximamente",
+      "empty": "Todavía no hay vehículos. Cuando añadas el primero aparecerá aquí."
+    },
+    "types": {
+      "FLEET_MANAGER": "Gestor de flotas",
+      "OWN_FLEET": "Flota propia"
+    },
+    "plans": {
+      "TRIAL": "Prueba",
+      "FREE": "Gratuito",
+      "PRO": "Pro"
+    }
   }
 }

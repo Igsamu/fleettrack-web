@@ -1,0 +1,226 @@
+.owner-dashboard {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: 100vh;
+  background-color: #ffffff;
+
+  &__sidebar {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem 1rem;
+    background-color: #fafafa;
+    border-right: 1px solid #e2e2e5;
+  }
+
+  &__brand {
+    margin-bottom: 2rem;
+    padding: 0 0.75rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1a1a2e;
+  }
+
+  &__nav {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 0.25rem;
+  }
+
+  &__nav-item {
+    padding: 0.7rem 0.75rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #2e2e3e;
+    text-align: left;
+    background: none;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+
+    &:hover {
+      background-color: #ececf0;
+    }
+
+    &--active,
+    &--active:hover {
+      color: #ffffff;
+      background-color: #1a1a2e;
+    }
+  }
+
+  &__user {
+    padding-top: 1rem;
+    margin-top: 1rem;
+    border-top: 1px solid #e2e2e5;
+  }
+
+  &__user-email {
+    margin: 0 0 0.75rem;
+    padding: 0 0.75rem;
+    font-size: 0.8rem;
+    color: #6b6b7a;
+    word-break: break-all;
+  }
+
+  &__logout {
+    width: 100%;
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #1a1a2e;
+    background: none;
+    border: 1px solid #d8d8dd;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+
+    &:hover {
+      border-color: #1a1a2e;
+      background-color: #ffffff;
+    }
+  }
+
+  &__main {
+    padding: 2rem;
+  }
+
+  &__status {
+    margin: 0 0 1rem;
+    font-size: 0.9rem;
+    color: #6b6b7a;
+  }
+
+  &__error {
+    margin: 0 0 1.25rem;
+    padding: 0.6rem 0.8rem;
+    font-size: 0.85rem;
+    color: #b42318;
+    background-color: #fef3f2;
+    border: 1px solid #fecdca;
+    border-radius: 8px;
+  }
+
+  &__section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  &__section-title {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #1a1a2e;
+  }
+
+  &__primary {
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #ffffff;
+    background-color: #1a1a2e;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background-color: #2e2e4e;
+    }
+
+    &:disabled {
+      background-color: #a8a8b3;
+      cursor: not-allowed;
+    }
+  }
+
+  &__cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+
+  &__card {
+    padding: 1.25rem;
+    background-color: #ffffff;
+    border: 1px solid #e2e2e5;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+  }
+
+  &__card-title {
+    margin: 0 0 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #6b6b7a;
+  }
+
+  &__card-value {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1a1a2e;
+  }
+
+  &__card-detail {
+    margin: 0.35rem 0 0;
+    font-size: 0.85rem;
+    color: #6b6b7a;
+  }
+
+  &__details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 1.5rem;
+    border: 1px solid #e2e2e5;
+    border-radius: 12px;
+
+    dt {
+      margin-bottom: 0.25rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #6b6b7a;
+    }
+
+    dd {
+      margin: 0;
+      font-size: 0.95rem;
+      color: #1a1a2e;
+    }
+  }
+
+  &__empty {
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    color: #6b6b7a;
+    border: 1px dashed #d8d8dd;
+    border-radius: 12px;
+
+    p {
+      margin: 0;
+    }
+  }
+}
+
+@media (max-width: 800px) {
+  .owner-dashboard {
+    grid-template-columns: 1fr;
+
+    &__sidebar {
+      border-right: none;
+      border-bottom: 1px solid #e2e2e5;
+    }
+
+    &__nav {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+  }
+}

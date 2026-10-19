@@ -31,5 +31,49 @@
     "errorDisabled": "Votre compte est désactivé. Contactez votre administrateur",
     "errorGeneric": "Connexion impossible. Veuillez réessayer",
     "loginLink": "Vous avez déjà un compte ? Connectez-vous"
+  },
+  "ownerDashboard": {
+    "signedInAs": "Connecté en tant que {{email}}",
+    "logout": "Se déconnecter",
+    "loading": "Chargement...",
+    "loadError": "Impossible de charger les données de l'organisation",
+    "nav": {
+      "overview": "Résumé",
+      "vehicles": "Véhicules",
+      "company": "Données de l'entreprise"
+    },
+    "overview": {
+      "title": "Résumé",
+      "company": "Entreprise",
+      "plan": "Formule",
+      "trialDaysLeft": "Il reste {{days}} jours d'essai",
+      "vehicleLimit": "Limite de véhicules"
+    },
+    "company": {
+      "title": "Données de l'entreprise",
+      "name": "Nom",
+      "taxId": "Numéro fiscal",
+      "type": "Type d'organisation",
+      "email": "E-mail de contact",
+      "phone": "Téléphone",
+      "plan": "Formule",
+      "trialExpiresAt": "L'essai se termine le",
+      "createdAt": "Inscrit le"
+    },
+    "vehicles": {
+      "title": "Véhicules",
+      "add": "Ajouter un véhicule",
+      "addSoon": "Bientôt disponible",
+      "empty": "Aucun véhicule pour le moment. Dès que vous ajouterez le premier, il apparaîtra ici."
+    },
+    "types": {
+      "FLEET_MANAGER": "Gestionnaire de flotte",
+      "OWN_FLEET": "Flotte propre"
+    },
+    "plans": {
+      "TRIAL": "Essai",
+      "FREE": "Gratuit",
+      "PRO": "Pro"
+    }
   }
 }
