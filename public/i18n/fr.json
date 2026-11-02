@@ -75,5 +75,46 @@
       "FREE": "Gratuit",
       "PRO": "Pro"
     }
+  },
+  "addVehicle": {
+    "title": "Ajouter un véhicule",
+    "subtitlePlate": "Choisissez le pays et saisissez l'immatriculation",
+    "subtitleFound": "Ce véhicule est déjà dans notre base de données",
+    "subtitleManual": "Saisissez les données du véhicule",
+    "country": "Pays de la plaque",
+    "plate": "Immatriculation",
+    "plateInvalid": "Immatriculation invalide pour le pays choisi",
+    "check": "Vérifier l'immatriculation",
+    "checking": "Vérification...",
+    "cancel": "Annuler",
+    "back": "Retour",
+    "noticeNotFound": "Cette immatriculation n'est pas dans notre base de données. Saisissez les données du véhicule.",
+    "noticeLookupFailed": "Impossible de consulter la base de données. Saisissez les données manuellement.",
+    "addToFleet": "Ajouter à ma flotte",
+    "adding": "Ajout en cours...",
+    "make": "Marque",
+    "model": "Modèle",
+    "makePlaceholder": "Choisissez ou saisissez la marque",
+    "modelPlaceholder": "Choisissez ou saisissez le modèle",
+    "displacement": "Cylindrée (cm³)",
+    "displacementInvalid": "Saisissez un nombre entre 50 et 20000",
+    "vin": "Numéro de châssis (VIN)",
+    "vinInvalid": "Le VIN doit comporter 17 caractères (sans I, O ni Q)",
+    "optional": "facultatif",
+    "save": "Enregistrer le véhicule",
+    "saving": "Enregistrement...",
+    "errorAlreadyInFleet": "Ce véhicule est déjà dans votre flotte",
+    "errorVehicleExists": "Quelqu'un vient d'enregistrer cette immatriculation. Revenez en arrière et vérifiez-la à nouveau",
+    "errorVinExists": "Ce numéro de châssis est déjà enregistré pour un autre véhicule",
+    "errorInvalid": "Vérifiez les champs marqués en rouge",
+    "errorGeneric": "L'opération n'a pas pu être terminée. Veuillez réessayer",
+    "countries": {
+      "ES": "Espagne",
+      "PT": "Portugal",
+      "DE": "Allemagne",
+      "FR": "France",
+      "GB": "Royaume-Uni",
+      "IE": "Irlande"
+    }
   }
 }

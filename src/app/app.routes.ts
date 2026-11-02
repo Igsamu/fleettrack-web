@@ -24,4 +24,10 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/owner-portal/dashboard/dashboard').then((m) => m.Dashboard),
   },
+  {
+    path: 'owner-portal/vehicles/new',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./shared/components/add-vehicle/add-vehicle').then((m) => m.AddVehicle),
+  },
 ];

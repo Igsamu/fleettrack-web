@@ -73,5 +73,46 @@
       "FREE": "Gratuito",
       "PRO": "Pro"
     }
+  },
+  "addVehicle": {
+    "title": "Adicionar veículo",
+    "subtitlePlate": "Escolha o país e digite a matrícula",
+    "subtitleFound": "Este veículo já está em nossa base de dados",
+    "subtitleManual": "Digite os dados do veículo",
+    "country": "País da matrícula",
+    "plate": "Matrícula",
+    "plateInvalid": "Matrícula inválida para o país escolhido",
+    "check": "Verificar matrícula",
+    "checking": "Verificando...",
+    "cancel": "Cancelar",
+    "back": "Voltar",
+    "noticeNotFound": "Esta matrícula não está em nossa base de dados. Digite os dados do veículo.",
+    "noticeLookupFailed": "Não foi possível consultar a base de dados. Digite os dados manualmente.",
+    "addToFleet": "Adicionar à minha frota",
+    "adding": "Adicionando...",
+    "make": "Marca",
+    "model": "Modelo",
+    "makePlaceholder": "Escolha ou digite a marca",
+    "modelPlaceholder": "Escolha ou digite o modelo",
+    "displacement": "Cilindrada (cc)",
+    "displacementInvalid": "Digite um número entre 50 e 20000",
+    "vin": "Número do chassi (VIN)",
+    "vinInvalid": "O VIN deve ter 17 caracteres (sem I, O nem Q)",
+    "optional": "opcional",
+    "save": "Salvar veículo",
+    "saving": "Salvando...",
+    "errorAlreadyInFleet": "Este veículo já está na sua frota",
+    "errorVehicleExists": "Alguém acabou de registrar esta matrícula. Volte e verifique novamente",
+    "errorVinExists": "Esse número de chassi já está registrado em outro veículo",
+    "errorInvalid": "Verifique os campos marcados em vermelho",
+    "errorGeneric": "Não foi possível concluir a operação. Tente novamente",
+    "countries": {
+      "ES": "Espanha",
+      "PT": "Portugal",
+      "DE": "Alemanha",
+      "FR": "França",
+      "GB": "Reino Unido",
+      "IE": "Irlanda"
+    }
   }
 }

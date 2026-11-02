@@ -73,5 +73,46 @@
       "FREE": "Free",
       "PRO": "Pro"
     }
+  },
+  "addVehicle": {
+    "title": "Add vehicle",
+    "subtitlePlate": "Choose the country and enter the license plate",
+    "subtitleFound": "This vehicle is already in our database",
+    "subtitleManual": "Enter the vehicle details",
+    "country": "Plate country",
+    "plate": "License plate",
+    "plateInvalid": "Invalid license plate for the selected country",
+    "check": "Check license plate",
+    "checking": "Checking...",
+    "cancel": "Cancel",
+    "back": "Back",
+    "noticeNotFound": "This license plate is not in our database. Enter the vehicle details.",
+    "noticeLookupFailed": "We couldn't query the database. Enter the details manually.",
+    "addToFleet": "Add to my fleet",
+    "adding": "Adding...",
+    "make": "Make",
+    "model": "Model",
+    "makePlaceholder": "Pick or type the make",
+    "modelPlaceholder": "Pick or type the model",
+    "displacement": "Engine size (cc)",
+    "displacementInvalid": "Enter a number between 50 and 20000",
+    "vin": "Chassis number (VIN)",
+    "vinInvalid": "The VIN must have 17 characters (no I, O or Q)",
+    "optional": "optional",
+    "save": "Save vehicle",
+    "saving": "Saving...",
+    "errorAlreadyInFleet": "This vehicle is already in your fleet",
+    "errorVehicleExists": "Someone has just registered this license plate. Go back and check it again",
+    "errorVinExists": "That chassis number is already registered to another vehicle",
+    "errorInvalid": "Check the fields marked in red",
+    "errorGeneric": "The operation could not be completed. Please try again",
+    "countries": {
+      "ES": "Spain",
+      "PT": "Portugal",
+      "DE": "Germany",
+      "FR": "France",
+      "GB": "United Kingdom",
+      "IE": "Ireland"
+    }
   }
 }

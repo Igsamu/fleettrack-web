@@ -1,0 +1,199 @@
+<div class="add-vehicle-page">
+  <div class="add-vehicle-card">
+    <h1 class="add-vehicle-card__title">{{ 'addVehicle.title' | transloco }}</h1>
+    <p class="add-vehicle-card__subtitle">{{ subtitleKey() | transloco }}</p>
+
+    @switch (step()) {
+      @case ('plate') {
+        <form [formGroup]="plateForm" (ngSubmit)="checkPlate()">
+          <div class="add-vehicle-card__field">
+            <label for="country">{{ 'addVehicle.country' | transloco }}</label>
+            <select id="country" formControlName="country">
+              @for (item of countries; track item.code) {
+                <option [value]="item.code">{{ ('addVehicle.countries.' + item.code) | transloco }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="add-vehicle-card__field">
+            <label for="plate">{{ 'addVehicle.plate' | transloco }}</label>
+            <div class="add-vehicle-card__plate-input">
+              <span class="fi fi-{{ countryConfig(plateForm.controls.country.value).flag }}"></span>
+              <input
+                id="plate"
+                type="text"
+                maxlength="11"
+                autocomplete="off"
+                formControlName="plate"
+                [placeholder]="countryConfig(plateForm.controls.country.value).example"
+                (input)="normalizeInput($event, plateForm.controls.plate)"
+              />
+            </div>
+            @if (
+              plateForm.controls.plate.touched &&
+              (plateForm.controls.plate.hasError('required') || plateForm.hasError('plateFormat'))
+            ) {
+              <p class="add-vehicle-card__hint">{{ 'addVehicle.plateInvalid' | transloco }}</p>
+            }
+          </div>
+
+          @if (errorKey()) {
+            <p class="add-vehicle-card__error">{{ errorKey() | transloco }}</p>
+          }
+
+          <button type="submit" class="add-vehicle-card__primary" [disabled]="isLoading()">
+            {{ (isLoading() ? 'addVehicle.checking' : 'addVehicle.check') | transloco }}
+          </button>
+
+          <p class="add-vehicle-card__footer">
+            <a routerLink="/owner-portal/dashboard" [queryParams]="{ section: 'vehicles' }">
+              {{ 'addVehicle.cancel' | transloco }}
+            </a>
+          </p>
+        </form>
+      }
+
+      @case ('found') {
+        <p class="add-vehicle-card__plate">
+          <span class="fi fi-{{ countryConfig(country()).flag }}"></span>
+          {{ plate() }}
+        </p>
+
+        @if (foundVehicle(); as vehicle) {
+          <dl class="add-vehicle-card__summary">
+            <div>
+              <dt>{{ 'addVehicle.make' | transloco }}</dt>
+              <dd>{{ vehicle.make }}</dd>
+            </div>
+            <div>
+              <dt>{{ 'addVehicle.model' | transloco }}</dt>
+              <dd>{{ vehicle.model }}</dd>
+            </div>
+            <div>
+              <dt>{{ 'addVehicle.displacement' | transloco }}</dt>
+              <dd>{{ vehicle.displacementCc ?? '—' }}</dd>
+            </div>
+            <div>
+              <dt>{{ 'addVehicle.vin' | transloco }}</dt>
+              <dd>{{ vehicle.vin || '—' }}</dd>
+            </div>
+          </dl>
+        }
+
+        @if (errorKey()) {
+          <p class="add-vehicle-card__error">{{ errorKey() | transloco }}</p>
+        }
+
+        <div class="add-vehicle-card__actions">
+          <button type="button" class="add-vehicle-card__secondary" (click)="backToPlate()">
+            {{ 'addVehicle.back' | transloco }}
+          </button>
+          <button
+            type="button"
+            class="add-vehicle-card__primary"
+            [disabled]="isLoading()"
+            (click)="addToFleet()"
+          >
+            {{ (isLoading() ? 'addVehicle.adding' : 'addVehicle.addToFleet') | transloco }}
+          </button>
+        </div>
+      }
+
+      @case ('manual') {
+        <p class="add-vehicle-card__plate">
+          <span class="fi fi-{{ countryConfig(country()).flag }}"></span>
+          {{ plate() }}
+        </p>
+
+        @if (noticeKey()) {
+          <p class="add-vehicle-card__notice">{{ noticeKey() | transloco }}</p>
+        }
+
+        <form [formGroup]="detailsForm" (ngSubmit)="save()">
+          <div class="add-vehicle-card__field">
+            <label for="make">{{ 'addVehicle.make' | transloco }}</label>
+            <input
+              id="make"
+              type="text"
+              list="make-options"
+              autocomplete="off"
+              formControlName="make"
+              [placeholder]="'addVehicle.makePlaceholder' | transloco"
+            />
+            <datalist id="make-options">
+              @for (make of makes(); track make) {
+                <option [value]="make"></option>
+              }
+            </datalist>
+          </div>
+
+          <div class="add-vehicle-card__field">
+            <label for="model">{{ 'addVehicle.model' | transloco }}</label>
+            <input
+              id="model"
+              type="text"
+              list="model-options"
+              autocomplete="off"
+              formControlName="model"
+              [placeholder]="'addVehicle.modelPlaceholder' | transloco"
+            />
+            <datalist id="model-options">
+              @for (option of modelOptions(); track option) {
+                <option [value]="option"></option>
+              }
+            </datalist>
+          </div>
+
+          <div class="add-vehicle-card__field">
+            <label for="displacementCc">
+              {{ 'addVehicle.displacement' | transloco }}
+              <span class="add-vehicle-card__optional">({{ 'addVehicle.optional' | transloco }})</span>
+            </label>
+            <input
+              id="displacementCc"
+              type="number"
+              min="50"
+              max="20000"
+              step="1"
+              formControlName="displacementCc"
+            />
+            @if (detailsForm.controls.displacementCc.touched && detailsForm.controls.displacementCc.invalid) {
+              <p class="add-vehicle-card__hint">{{ 'addVehicle.displacementInvalid' | transloco }}</p>
+            }
+          </div>
+
+          <div class="add-vehicle-card__field">
+            <label for="vin">
+              {{ 'addVehicle.vin' | transloco }}
+              <span class="add-vehicle-card__optional">({{ 'addVehicle.optional' | transloco }})</span>
+            </label>
+            <input
+              id="vin"
+              type="text"
+              maxlength="17"
+              autocomplete="off"
+              formControlName="vin"
+              (input)="normalizeInput($event, detailsForm.controls.vin)"
+            />
+            @if (detailsForm.controls.vin.touched && detailsForm.controls.vin.invalid) {
+              <p class="add-vehicle-card__hint">{{ 'addVehicle.vinInvalid' | transloco }}</p>
+            }
+          </div>
+
+          @if (errorKey()) {
+            <p class="add-vehicle-card__error">{{ errorKey() | transloco }}</p>
+          }
+
+          <div class="add-vehicle-card__actions">
+            <button type="button" class="add-vehicle-card__secondary" (click)="backToPlate()">
+              {{ 'addVehicle.back' | transloco }}
+            </button>
+            <button type="submit" class="add-vehicle-card__primary" [disabled]="isLoading()">
+              {{ (isLoading() ? 'addVehicle.saving' : 'addVehicle.save') | transloco }}
+            </button>
+          </div>
+        </form>
+      }
+    }
+  </div>
+</div>

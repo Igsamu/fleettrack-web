@@ -73,5 +73,46 @@
       "FREE": "Gratuito",
       "PRO": "Pro"
     }
+  },
+  "addVehicle": {
+    "title": "Añadir vehículo",
+    "subtitlePlate": "Elige el país e introduce la matrícula",
+    "subtitleFound": "Este vehículo ya está en nuestra base de datos",
+    "subtitleManual": "Introduce los datos del vehículo",
+    "country": "País de la matrícula",
+    "plate": "Matrícula",
+    "plateInvalid": "Matrícula no válida para el país elegido",
+    "check": "Comprobar matrícula",
+    "checking": "Comprobando...",
+    "cancel": "Cancelar",
+    "back": "Atrás",
+    "noticeNotFound": "Esta matrícula no está en nuestra base de datos. Introduce los datos del vehículo.",
+    "noticeLookupFailed": "No hemos podido consultar la base de datos. Introduce los datos manualmente.",
+    "addToFleet": "Añadir a mi flota",
+    "adding": "Añadiendo...",
+    "make": "Marca",
+    "model": "Modelo",
+    "makePlaceholder": "Elige o escribe la marca",
+    "modelPlaceholder": "Elige o escribe el modelo",
+    "displacement": "Cilindrada (cc)",
+    "displacementInvalid": "Introduce un número entre 50 y 20000",
+    "vin": "Nº de bastidor (VIN)",
+    "vinInvalid": "El bastidor debe tener 17 caracteres (sin I, O ni Q)",
+    "optional": "opcional",
+    "save": "Guardar vehículo",
+    "saving": "Guardando...",
+    "errorAlreadyInFleet": "Este vehículo ya está en tu flota",
+    "errorVehicleExists": "Alguien acaba de registrar esta matrícula. Vuelve atrás y compruébala de nuevo",
+    "errorVinExists": "Ese número de bastidor ya está registrado en otro vehículo",
+    "errorInvalid": "Revisa los campos marcados en rojo",
+    "errorGeneric": "No se ha podido completar la operación. Inténtalo de nuevo",
+    "countries": {
+      "ES": "España",
+      "PT": "Portugal",
+      "DE": "Alemania",
+      "FR": "Francia",
+      "GB": "Reino Unido",
+      "IE": "Irlanda"
+    }
   }
 }

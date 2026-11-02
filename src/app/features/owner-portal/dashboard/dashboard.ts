@@ -1,7 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { Organization } from '../../../core/models/organization.model';
 import { AuthService } from '../../../core/services/auth.service';
@@ -20,6 +20,7 @@ export class Dashboard {
   private readonly authService = inject(AuthService);
   private readonly organizationService = inject(OrganizationService);
   private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
 
   readonly user = this.authService.currentUser;
 
@@ -29,7 +30,7 @@ export class Dashboard {
     { id: 'company', labelKey: 'ownerDashboard.nav.company' },
   ];
 
-  readonly section = signal<Section>('overview');
+  readonly section = signal<Section>(this.initialSection());
   readonly organization = signal<Organization | null>(null);
   readonly isLoading = signal(true);
   readonly loadFailed = signal(false);
@@ -59,8 +60,17 @@ export class Dashboard {
       });
   }
 
+  addVehicle(): void {
+    this.router.navigate(['/owner-portal/vehicles/new']);
+  }
+
   logout(): void {
     this.authService.logout();
     this.router.navigate(['/auth/login']);
+  }
+
+  private initialSection(): Section {
+    const requested = this.route.snapshot.queryParamMap.get('section');
+    return this.sections.some((item) => item.id === requested) ? (requested as Section) : 'overview';
   }
 }

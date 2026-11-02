@@ -73,5 +73,46 @@
       "FREE": "Kostenlos",
       "PRO": "Pro"
     }
+  },
+  "addVehicle": {
+    "title": "Fahrzeug hinzufügen",
+    "subtitlePlate": "Wählen Sie das Land und geben Sie das Kennzeichen ein",
+    "subtitleFound": "Dieses Fahrzeug befindet sich bereits in unserer Datenbank",
+    "subtitleManual": "Geben Sie die Fahrzeugdaten ein",
+    "country": "Land des Kennzeichens",
+    "plate": "Kennzeichen",
+    "plateInvalid": "Ungültiges Kennzeichen für das gewählte Land",
+    "check": "Kennzeichen prüfen",
+    "checking": "Wird geprüft...",
+    "cancel": "Abbrechen",
+    "back": "Zurück",
+    "noticeNotFound": "Dieses Kennzeichen ist nicht in unserer Datenbank. Geben Sie die Fahrzeugdaten ein.",
+    "noticeLookupFailed": "Die Datenbank konnte nicht abgefragt werden. Geben Sie die Daten manuell ein.",
+    "addToFleet": "Zu meiner Flotte hinzufügen",
+    "adding": "Wird hinzugefügt...",
+    "make": "Marke",
+    "model": "Modell",
+    "makePlaceholder": "Marke auswählen oder eingeben",
+    "modelPlaceholder": "Modell auswählen oder eingeben",
+    "displacement": "Hubraum (cm³)",
+    "displacementInvalid": "Geben Sie eine Zahl zwischen 50 und 20000 ein",
+    "vin": "Fahrgestellnummer (VIN)",
+    "vinInvalid": "Die Fahrgestellnummer muss 17 Zeichen haben (ohne I, O und Q)",
+    "optional": "optional",
+    "save": "Fahrzeug speichern",
+    "saving": "Wird gespeichert...",
+    "errorAlreadyInFleet": "Dieses Fahrzeug ist bereits in Ihrer Flotte",
+    "errorVehicleExists": "Jemand hat dieses Kennzeichen gerade registriert. Gehen Sie zurück und prüfen Sie es erneut",
+    "errorVinExists": "Diese Fahrgestellnummer ist bereits einem anderen Fahrzeug zugeordnet",
+    "errorInvalid": "Überprüfen Sie die rot markierten Felder",
+    "errorGeneric": "Der Vorgang konnte nicht abgeschlossen werden. Bitte versuchen Sie es erneut",
+    "countries": {
+      "ES": "Spanien",
+      "PT": "Portugal",
+      "DE": "Deutschland",
+      "FR": "Frankreich",
+      "GB": "Vereinigtes Königreich",
+      "IE": "Irland"
+    }
   }
 }
